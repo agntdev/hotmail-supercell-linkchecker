@@ -1,0 +1,45 @@
+[
+  {
+    "name": "Create report accepts an account list",
+    "steps": [
+      {
+        "send": { "text": "/start" },
+        "expect": [{ "method": "sendMessage", "payload": { "text": "Create a clear Supercell link report from your authorized audit results." } }]
+      },
+      {
+        "send": { "callback": "report:start" },
+        "expect": [{ "method": "editMessageText", "payload": { "text": "Send the account emails, one per line.\n\nUse email addresses only — never send passwords, one-time codes, or session tokens." } }]
+      },
+      {
+        "send": { "text": "owner@example.com\nsecond@example.com" },
+        "expect": [{ "method": "sendMessage", "payload": { "text": "2 accounts ready. Add the authorized audit results to create the report." } }]
+      }
+    ]
+  },
+  {
+    "name": "Create report rejects invalid email input",
+    "steps": [
+      { "send": { "callback": "report:start" }, "expect": [{ "method": "editMessageText" }] },
+      {
+        "send": { "text": "not-an-email" },
+        "expect": [{ "method": "sendMessage", "payload": { "text": "Some lines are not valid email addresses. Remove them and send the list again." } }]
+      }
+    ]
+  },
+  {
+    "name": "Create report generates CSV and TXT from authorized Clash results",
+    "steps": [
+      { "send": { "callback": "report:start" }, "expect": [{ "method": "editMessageText" }] },
+      { "send": { "text": "coc@example.com\ncr@example.com" }, "expect": [{ "method": "sendMessage" }] },
+      { "send": { "callback": "report:results" }, "expect": [{ "method": "editMessageText" }] },
+      {
+        "send": { "text": "coc@example.com | success | Clash of Clans | supplied in report | none\ncr@example.com | success | Clash Royale | supplied in report | none" },
+        "expect": [
+          { "method": "sendMessage", "payload": { "text": "Your CSV and TXT reports are ready. They include only the results you supplied." } },
+          { "method": "sendDocument" },
+          { "method": "sendDocument" }
+        ]
+      }
+    ]
+  }
+]
