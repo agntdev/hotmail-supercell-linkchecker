@@ -1,0 +1,79 @@
+[
+  {
+    "name": "the Supercell link checker is available from the main menu",
+    "steps": [
+      {
+        "send": { "text": "/start" },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "reply_markup": {
+                "inline_keyboard": [
+                  [
+                    {
+                      "text": "Check Supercell links",
+                      "callback_data": "link-checker:open"
+                    }
+                  ],
+                  [
+                    {
+                      "text": "❓ Help",
+                      "callback_data": "menu:help"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "link-checker:open" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Check your accounts with the local tool.\n\nKeep input.txt, passwords, session tokens, and reports on your own device."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "the checker explains safe local input preparation",
+    "steps": [
+      {
+        "send": { "callback": "link-checker:prepare" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Create input.txt beside your local tool.\nPut one Outlook or Hotmail address on each line.\n\nDon't send passwords or account lists to this chat."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "the checker explains local execution and report handling",
+    "steps": [
+      {
+        "send": { "callback": "link-checker:run" },
+        "expect": [
+          { "method": "editMessageText", "payload": { "text": "Run the local checker from its own folder.\nChoose its concurrency and output filename there.\n\nIf Microsoft asks for CAPTCHA or MFA, complete it in the local browser and rerun only with the account owner's permission." } }
+        ]
+      },
+      {
+        "send": { "callback": "link-checker:report" },
+        "expect": [
+          { "method": "editMessageText", "payload": { "text": "Your local report should include the address, login result, token status, linked games, Supercell IDs, any error, and the time checked.\n\nThe bot doesn't receive or store that report." } }
+        ]
+      }
+    ]
+  }
+]
