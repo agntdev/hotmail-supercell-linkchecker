@@ -6,7 +6,8 @@ import type { StorageAdapter } from "grammy";
 // bot grows. Durable domain data must NOT live here — use the toolkit's
 // persistent storage (see AGENTS.md).
 export interface Session {
-  // example: step?: "awaiting_amount";
+  /** Ephemeral state for the email-list review prompt. Never holds account credentials. */
+  step?: "awaiting_email_list";
 }
 
 export type Ctx = BotContext<Session>;
