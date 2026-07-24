@@ -1,0 +1,36 @@
+[
+  {
+    "name": "link checker explains its privacy boundary",
+    "steps": [
+      {
+        "send": { "callback": "links:open" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Use a local, official-consent checker for your own accounts. This bot won’t accept Outlook passwords or browser session tokens, and it can’t query private Supercell account links."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "link checker shows the safe checklist",
+    "steps": [
+      {
+        "send": { "callback": "links:checklist" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Keep the check on your own device:\n\n1. Sign in through Microsoft’s official consent screen.\n2. Don’t share passwords, one-time codes, or session tokens.\n3. Export only a report you’re authorised to keep.\n4. Review failed sign-ins for MFA, CAPTCHA, or invalid addresses."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]
